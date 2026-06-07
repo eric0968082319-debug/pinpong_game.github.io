@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>復古街機乒乓球 (Retro Arcade Pong)</title>
+    <!-- 載入復古像素字體 Press Start 2P -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- CRT 螢幕光暈與雜訊效果遮罩 -->
+    <div class="crt-screen">
+        <div class="crt-scanlines"></div>
+        <div class="container">
+            <!-- 頂部街機標題 -->
+            <header>
+                <h1 class="arcade-title">RETRO PONG</h1>
+                <div class="mode-select">
+                    <button id="btn-single-player" class="mode-btn active" onclick="setMode('single')">單人對戰</button>
+                    <button id="btn-two-players" class="mode-btn" onclick="setMode('two')">雙人對抗</button>
+                </div>
+            </header>
+            
+            <!-- 記分板 -->
+            <div class="scoreboard">
+                <!-- 玩家 1 (左邊) -->
+                <div class="score-card player1">
+                    <h2 id="p1-label">PLAYER 1</h2>
+                    <div class="rounds-won" id="p1-rounds">WINS: 0</div>
+                    <div class="score-num" id="p1-score">0</div>
+                </div>
+                
+                <!-- 中間回合狀態 -->
+                <div class="round-status">
+                    <div id="current-round">ROUND 1</div>
+                    <div class="round-target">6 PTS TO WIN</div>
+                </div>
+                
+                <!-- 玩家 2 / 電腦 (右邊) -->
+                <div class="score-card player2">
+                    <h2 id="p2-label">COMPUTER</h2>
+                    <div class="rounds-won" id="p2-rounds">WINS: 0</div>
+                    <div class="score-num" id="p2-score">0</div>
+                </div>
+            </div>
+            
+            <!-- 遊戲畫布與震動容器 -->
+            <div class="game-wrapper" id="game-wrapper">
+                <div class="game-board">
+                    <canvas id="pongCanvas" width="800" height="400"></canvas>
+                    
+                    <!-- 遊戲內文字提示覆蓋層 (Start / Pause / Game Over) -->
+                    <div id="game-overlay" class="game-overlay">
+                        <div id="overlay-text" class="overlay-text">PRESS SPACE TO START</div>
+                        <div id="overlay-subtext" class="overlay-subtext">USE W/S & ARROWS TO MOVE</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 控制說明 -->
+            <div class="controls-panel">
+                <div class="control-help">
+                    <span class="key-tag">W</span> / <span class="key-tag">S</span> 鍵 : 左側玩家
+                </div>
+                <div class="control-help right-help" id="p2-control-help">
+                    自動 AI 控制右側
+                </div>
+                <div class="control-help full-help">
+                    <span class="key-tag">SPACE</span> 鍵 : 開始 / 暫停 / 重啟
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

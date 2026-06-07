@@ -1,0 +1,400 @@
+/* ==========================================================================
+   全域樣式與復古街機配色 (Global Reset & Retro Arcade Theme)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #05050a;
+    --neon-green: #39ff14;
+    --neon-green-glow: rgba(57, 255, 20, 0.4);
+    --neon-cyan: #00f0ff;
+    --neon-cyan-glow: rgba(0, 240, 255, 0.4);
+    --neon-red: #ff0055;
+    --neon-red-glow: rgba(255, 0, 85, 0.4);
+    
+    --crt-bg: #0d0e15;
+    --border-glow: 0 0 15px var(--neon-green), inset 0 0 15px var(--neon-green);
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    font-family: 'Press Start 2P', monospace;
+    overflow: hidden;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   CRT 電視螢幕濾鏡與掃描線 (CRT Screen Filter & Scanlines)
+   ========================================================================== */
+.crt-screen {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #151828 0%, #05060d 100%);
+    overflow: hidden;
+}
+
+/* 掃描線疊加層 */
+.crt-scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.25) 50%
+    );
+    background-size: 100% 4px;
+    z-index: 10;
+    pointer-events: none; /* 穿透點擊 */
+}
+
+/* CRT 螢幕微弱閃爍與弧形暗角 */
+.crt-screen::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: radial-gradient(circle, transparent 60%, rgba(0, 0, 0, 0.75) 100%);
+    opacity: 1;
+    z-index: 11;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   版面容器 (Main Layout Container)
+   ========================================================================== */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+    width: 900px;
+    max-width: 95vw;
+    padding: 20px;
+    background: rgba(13, 14, 21, 0.85);
+    border: 4px double var(--neon-green);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(57, 255, 20, 0.15);
+}
+
+header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.arcade-title {
+    font-size: 26px;
+    color: var(--neon-green);
+    text-shadow: 0 0 10px var(--neon-green-glow), 0 0 20px var(--neon-green-glow);
+    letter-spacing: 4px;
+    animation: textFlicker 3s infinite alternate;
+}
+
+/* 模式選擇按鈕 */
+.mode-select {
+    display: flex;
+    gap: 15px;
+}
+
+.mode-btn {
+    background: transparent;
+    border: 2px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    padding: 10px 18px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    text-shadow: 0 0 5px var(--neon-cyan-glow);
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.1);
+}
+
+.mode-btn:hover {
+    background: rgba(0, 240, 255, 0.1);
+    box-shadow: 0 0 15px var(--neon-cyan-glow);
+}
+
+.mode-btn.active {
+    background: var(--neon-cyan);
+    color: #000000;
+    font-weight: bold;
+    box-shadow: 0 0 15px var(--neon-cyan-glow);
+    text-shadow: none;
+}
+
+/* ==========================================================================
+   記分板樣式 (Scoreboard)
+   ========================================================================== */
+.scoreboard {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 2px dashed rgba(57, 255, 20, 0.3);
+    padding-bottom: 20px;
+}
+
+.score-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.score-card.player1 h2 {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 8px var(--neon-cyan-glow);
+}
+
+.score-card.player2 h2 {
+    color: var(--neon-red);
+    text-shadow: 0 0 8px var(--neon-red-glow);
+}
+
+.score-card h2 {
+    font-size: 13px;
+    margin-bottom: 8px;
+    letter-spacing: 1.5px;
+}
+
+.rounds-won {
+    font-size: 9px;
+    color: #8c8ea0;
+    margin-bottom: 12px;
+}
+
+.score-num {
+    font-size: 44px;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* 中間回合資訊 */
+.round-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 160px;
+}
+
+#current-round {
+    font-size: 14px;
+    color: #ffd700;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.round-target {
+    font-size: 8px;
+    color: #8c8ea0;
+}
+
+/* ==========================================================================
+   遊戲區域與 CRT 電視外框 (Game Board & Wrapper)
+   ========================================================================== */
+.game-wrapper {
+    position: relative;
+    transition: transform 0.1s ease;
+}
+
+.game-board {
+    position: relative;
+    border: 4px solid var(--neon-green);
+    box-shadow: var(--border-glow);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #000000;
+}
+
+#pongCanvas {
+    display: block;
+    cursor: none; /* 隱藏滑鼠指針，由遊戲元件呈現 */
+}
+
+/* 遊戲內狀態提示遮罩 (Overlay) */
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+    transition: all 0.3s ease;
+}
+
+.overlay-text {
+    font-size: 20px;
+    color: var(--neon-green);
+    text-shadow: 0 0 8px var(--neon-green-glow);
+    margin-bottom: 20px;
+    text-align: center;
+    line-height: 1.6;
+    letter-spacing: 2px;
+}
+
+.overlay-subtext {
+    font-size: 9px;
+    color: #8c8ea0;
+    text-align: center;
+    line-height: 1.8;
+}
+
+/* ==========================================================================
+   控制台說明文字 (Control Panel)
+   ========================================================================== */
+.controls-panel {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+}
+
+.control-help {
+    font-size: 9px;
+    color: #8c8ea0;
+    line-height: 1.6;
+}
+
+.control-help.right-help {
+    text-align: right;
+}
+
+.control-help.full-help {
+    width: 100%;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 10px;
+    margin-top: 5px;
+    color: #ffd700;
+}
+
+.key-tag {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #ffffff;
+    border-radius: 3px;
+    padding: 2px 5px;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   動畫效果集 (Animations)
+   ========================================================================== */
+
+/* 螢幕震動 (Screen Shake) */
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(0px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(2px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(2px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(0deg); }
+}
+
+.shake {
+    animation: shake 0.15s linear infinite;
+}
+
+/* 文字微弱閃爍效果 */
+@keyframes textFlicker {
+    0%, 100% { opacity: 1; }
+    94% { opacity: 1; }
+    95% { opacity: 0.85; }
+    96% { opacity: 0.9; }
+    97% { opacity: 0.7; }
+    98% { opacity: 0.95; }
+    99% { opacity: 0.6; }
+}
+
+/* ==========================================================================
+   行動裝置響應式支援 (Responsive Ratios)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .arcade-title {
+        font-size: 18px;
+    }
+    
+    .scoreboard {
+        flex-direction: column;
+        gap: 15px;
+        padding-bottom: 15px;
+    }
+    
+    .score-card {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    
+    .score-card h2 {
+        font-size: 11px;
+        margin-bottom: 0;
+    }
+    
+    .rounds-won {
+        margin-bottom: 0;
+    }
+    
+    .score-num {
+        font-size: 30px;
+    }
+    
+    .round-status {
+        margin: 10px 0;
+    }
+    
+    .game-board canvas {
+        width: 100%;
+        height: auto;
+    }
+    
+    .controls-panel {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+    
+    .control-help.right-help {
+        text-align: center;
+    }
+}
